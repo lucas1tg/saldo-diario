@@ -1,0 +1,46 @@
+SALDO DIÁRIO — PACOTE INICIAL DO APLICATIVO
+
+O que está incluído
+- Interface adaptável para celular e computador.
+- Cadastro e login por e-mail/senha.
+- Dois usuários em um único controle compartilhado.
+- Código de convite para vincular o segundo usuário.
+- Orçamento mensal informado manualmente e dividido por 30.
+- Despesas simples, com valor e data.
+- Visões de dia, semana e mês.
+- Atualização em tempo real entre os celulares.
+- Histórico mensal mantido no banco de dados.
+- PWA instalável pela opção “Adicionar à tela inicial”.
+
+IMPORTANTE
+O aplicativo está com a estrutura pronta, mas a sincronização na nuvem depende de conectar um projeto Supabase. Não existe uma conta/banco de dados criado em seu nome automaticamente.
+
+CONFIGURAÇÃO (uma única vez)
+1. Crie um projeto gratuito em https://supabase.com/
+2. No painel do projeto, abra SQL Editor > New query.
+3. Copie todo o conteúdo de supabase.sql, cole no editor e clique Run.
+4. Em Project Settings > API (ou Connect), copie Project URL e a chave pública/anon (publishable). NUNCA use a chave secret ou service_role no aplicativo.
+5. Publique os arquivos deste pacote em um host HTTPS, por exemplo GitHub Pages, Netlify ou Vercel.
+6. Abra o endereço publicado em um celular. Na primeira tela, informe a URL e a chave pública do Supabase.
+7. Crie a primeira conta com e-mail e senha. Se a confirmação de e-mail estiver habilitada, confirme pelo e-mail recebido e depois entre.
+8. Crie o controle compartilhado. Copie o código de convite.
+9. No segundo celular, abra o mesmo endereço, configure a mesma URL e chave, crie uma segunda conta e use o código para entrar no controle.
+10. Em Supabase > Database > Publications, habilite Realtime para as tabelas monthly_budgets e expenses.
+
+INSTALAÇÃO NO CELULAR
+Android/Chrome: abra o endereço HTTPS publicado > menu ⋮ > Instalar app ou Adicionar à tela inicial.
+iPhone/Safari: Compartilhar > Adicionar à Tela de Início.
+
+REGRAS DO CÁLCULO
+- O orçamento informado é o total do mês.
+- Crédito diário = orçamento total / 30.
+- Saldo em uma data = (crédito diário × número do dia do mês) − despesas acumuladas até essa data.
+- O mês seguinte começa sem saldo herdado e exige novo orçamento.
+- O histórico e as despesas dos meses anteriores permanecem guardados.
+
+OBSERVAÇÕES IMPORTANTES
+- O app não transfere dinheiro nem acessa bancos; é um controle manual.
+- O cálculo considera 30 parcelas diárias, mesmo em meses com 28, 29 ou 31 dias, conforme solicitado.
+- A primeira versão não tem edição/exclusão de despesas. Isso evita alterações acidentais; podemos acrescentar depois.
+- Proteja o código de convite: compartilhe somente com a segunda pessoa.
+- Configure confirmação de e-mail e políticas de senha no Supabase antes de usar com dados reais.

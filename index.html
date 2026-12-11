@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b2d"><link rel="manifest" href="manifest.webmanifest">
+<title>Saldo Diário</title><link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="app-shell">
+<header><div><span class="eyebrow">CONTROLE COMPARTILHADO</span><h1>Saldo Diário</h1></div><button id="logoutBtn" class="ghost hidden">Sair</button></header>
+<main>
+<section id="configScreen" class="panel hidden">
+<h2>Conectar aplicativo</h2><p>Insira os dados do seu projeto Supabase. Eles ficam salvos somente neste aparelho.</p>
+<label>URL do projeto<input id="supabaseUrl" placeholder="https://seuprojeto.supabase.co"></label>
+<label>Chave pública (anon / publishable)<input id="supabaseKey" placeholder="sb_publishable_..."></label>
+<button id="saveConfig">Salvar conexão</button>
+</section>
+<section id="authScreen" class="panel hidden">
+<h2>Seu acesso</h2><p>Crie sua conta ou entre com seu e-mail e senha. O segundo celular terá uma conta própria.</p>
+<label>E-mail<input id="email" type="email" autocomplete="email" placeholder="voce@email.com"></label>
+<label>Senha<input id="password" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres"></label>
+<div class="actions"><button id="signupBtn">Criar conta</button><button id="loginBtn" class="secondary">Entrar</button></div>
+<p id="authMsg" class="message"></p>
+</section>
+<section id="walletScreen" class="panel hidden">
+<h2>Vincular os dois celulares</h2><p>Um usuário cria o controle e compartilha o código com o outro. O segundo entra com a própria conta.</p>
+<label>Nome do controle<input id="walletName" placeholder="Ex.: Nosso orçamento"></label>
+<button id="createWallet">Criar controle compartilhado</button>
+<div class="separator">ou</div>
+<label>Código de convite<input id="inviteCode" placeholder="Cole o código recebido"></label>
+<button id="joinWallet" class="secondary">Entrar em um controle</button>
+<p id="walletMsg" class="message"></p>
+</section>
+<section id="appScreen" class="hidden">
+<div class="toolbar"><button class="tab active" data-view="day">Dia</button><button class="tab" data-view="week">Semana</button><button class="tab" data-view="month">Mês</button></div>
+<div class="month-nav"><button id="prevPeriod" class="round">‹</button><div><strong id="periodTitle"></strong><small id="dateSubtitle"></small></div><button id="nextPeriod" class="round">›</button></div>
+<div class="balance-card">
+<div class="card-top"><span id="balanceLabel">SALDO DISPONÍVEL</span><span class="live-dot">● sincronizado</span></div>
+<div class="balance" id="balance">R$ 0,00</div>
+<div class="stats"><div><small>Orçamento do mês</small><b id="budgetValue">R$ 0,00</b></div><div><small>Despesas no mês</small><b id="spentValue">R$ 0,00</b></div></div>
+</div>
+<div id="budgetPrompt" class="notice hidden"><div><b>Novo mês, novo orçamento</b><p>Informe o valor total disponível. O app dividirá automaticamente por 30.</p></div><button id="setBudgetBtn">Definir</button></div>
+<div id="viewContent"></div>
+<div class="panel expense-panel"><h3>Lançar despesa</h3><div class="expense-form"><label>Valor (R$)<input id="expenseAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0,00"></label><button id="addExpense">Adicionar</button></div><p id="expenseMsg" class="message"></p></div>
+<div class="panel budget-edit"><h3>Orçamento mensal</h3><p>O valor total é dividido por 30. Ao virar o mês, será necessário informar um novo orçamento.</p><button id="editBudgetBtn" class="secondary">Informar / alterar orçamento</button></div>
+<div class="panel"><div class="section-head"><h3>Controle compartilhado</h3><button id="shareBtn" class="ghost">Copiar convite</button></div><p id="walletInfo" class="muted"></p><p class="muted tiny">As alterações feitas em um celular aparecem no outro automaticamente.</p></div>
+</section>
+</main>
+<footer>Saldo Diário <span>• simples, direto e compartilhado</span></footer>
+</div>
+<dialog id="budgetDialog"><form method="dialog" id="budgetForm"><h2>Orçamento do mês</h2><p>Informe o valor total que estará disponível neste mês.</p><label>Valor total (R$)<input id="budgetAmount" type="number" min="0.01" step="0.01" required inputmode="decimal" placeholder="Ex.: 1200"></label><p class="calc-preview">Saldo diário: <b id="dailyPreview">R$ 0,00</b> (valor total ÷ 30)</p><div class="actions"><button value="cancel" class="secondary">Cancelar</button><button id="confirmBudget" value="default">Salvar orçamento</button></div></form></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
