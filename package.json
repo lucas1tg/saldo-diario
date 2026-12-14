@@ -7,10 +7,10 @@
     "build:assets": "mkdir -p www/icons && cp index.html styles.css app.js manifest.webmanifest sw.js www/ && cp icons/saldo-diario.svg www/icons/"
   },
   "dependencies": {
-    "@capacitor/android": "latest",
-    "@capacitor/core": "latest"
+    "@capacitor/android": "7.4.3",
+    "@capacitor/core": "7.4.3"
   },
   "devDependencies": {
-    "@capacitor/cli": "latest"
+    "@capacitor/cli": "7.4.3"
   }
 }
