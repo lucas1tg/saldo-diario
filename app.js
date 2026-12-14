@@ -40,3 +40,4 @@ $('shareBtn').onclick=()=>{navigator.clipboard?.writeText(wallet.invite_code).th
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 connect();
+// Android package build trigger; finance logic unchanged.
