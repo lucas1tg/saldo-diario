@@ -80,4 +80,9 @@ end; $$;
 grant execute on function public.create_wallet(text) to authenticated;
 grant execute on function public.join_wallet(text) to authenticated;
 
+-- Permissões SQL necessárias; as políticas RLS continuam limitando quais linhas cada usuário pode acessar.
+grant select on table public.wallet_members, public.wallets to authenticated;
+grant select, insert, update on table public.monthly_budgets to authenticated;
+grant select, insert on table public.expenses to authenticated;
+
 -- Realtime: habilite as tabelas monthly_budgets e expenses em Database > Publications.
