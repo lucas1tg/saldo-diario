@@ -1,1 +1,16 @@
-{"name":"Saldo Diário","short_name":"Saldo Diário","start_url":"./","display":"standalone","background_color":"#f3f5f8","theme_color":"#101b2d","description":"Controle diário compartilhado de orçamento e despesas","icons":[]}
+{
+  "id": "./",
+  "name": "Saldo Diário",
+  "short_name": "Saldo Diário",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f5f8",
+  "theme_color": "#101b2d",
+  "description": "Controle diário compartilhado de orçamento e despesas",
+  "icons": [
+    { "src": "icons/saldo-diario.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/saldo-diario.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
