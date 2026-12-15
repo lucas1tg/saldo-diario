@@ -11,6 +11,8 @@ on:
       - 'capacitor.config.json'
       - 'package.json'
       - '.github/workflows/android-apk.yml'
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
