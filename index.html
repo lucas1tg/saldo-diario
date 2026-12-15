@@ -58,7 +58,7 @@
 </main>
 <footer>Saldo Diário <span>• simples, direto e compartilhado</span></footer>
 </div>
-<dialog id="budgetDialog"><form method="dialog" id="budgetForm"><h2>Orçamento do mês</h2><p>Informe o valor total que estará disponível neste mês.</p><label>Valor total (R$)<input id="budgetAmount" type="number" min="0.01" step="0.01" required inputmode="decimal" placeholder="Ex.: 1200"></label><p class="calc-preview">Saldo diário: <b id="dailyPreview">R$ 0,00</b> (valor total ÷ 30)</p><div class="actions"><button value="cancel" class="secondary">Cancelar</button><button id="confirmBudget" value="default">Salvar orçamento</button></div></form></dialog>
+<dialog id="budgetDialog"><form method="dialog" id="budgetForm"><h2>Orçamento do mês</h2><p>Informe o valor total e em quantas partes diárias ele será distribuído.</p><label>Valor total (R$)<input id="budgetAmount" type="number" min="0.01" step="0.01" required inputmode="decimal" placeholder="Ex.: 1200"></label><label>Divisor do orçamento (dias)<input id="budgetDivisor" type="number" min="1" max="31" step="1" value="30" required></label><p class="calc-preview">Crédito diário: <b id="dailyPreview">R$ 0,00</b> (valor total ÷ divisor)</p><div class="actions"><button value="cancel" class="secondary">Cancelar</button><button id="confirmBudget" value="default">Salvar orçamento</button></div></form></dialog>
 <div id="toast" role="status"></div>
 <script src="app.js"></script>
 </body></html>
