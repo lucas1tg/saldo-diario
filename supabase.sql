@@ -24,7 +24,7 @@ create table if not exists public.monthly_budgets (
  daily_divisor integer not null default 30 check(daily_divisor between 1 and 31),
  start_day integer not null default 1 check(start_day between 1 and 31),
  created_at timestamptz not null default now(),
- unique(wallet_id,month)
+
 );
 create table if not exists public.expenses (
  id uuid primary key default gen_random_uuid(),
