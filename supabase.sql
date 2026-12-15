@@ -53,6 +53,8 @@ create policy "members update budgets" on public.monthly_budgets for update usin
 create policy "members read expenses" on public.expenses for select using(public.is_wallet_member(wallet_id));
 create policy "members insert expenses" on public.expenses for insert with check(public.is_wallet_member(wallet_id) and created_by=auth.uid());
 create policy "members delete expenses" on public.expenses for delete using(public.is_wallet_member(wallet_id));
+create policy "members update expenses" on public.expenses for update using(public.is_wallet_member(wallet_id)) with check(public.is_wallet_member(wallet_id));
+create policy "members delete budgets" on public.monthly_budgets for delete using(public.is_wallet_member(wallet_id));
 
 create or replace function public.create_wallet(p_name text)
 returns jsonb language plpgsql security definer set search_path=public
@@ -85,7 +87,7 @@ grant execute on function public.join_wallet(text) to authenticated;
 
 -- Permissões SQL necessárias; as políticas RLS continuam limitando quais linhas cada usuário pode acessar.
 grant select on table public.wallet_members, public.wallets to authenticated;
-grant select, insert, update on table public.monthly_budgets to authenticated;
-grant select, insert, delete on table public.expenses to authenticated;
+grant select, insert, update, delete on table public.monthly_budgets to authenticated;
+grant select, insert, update, delete on table public.expenses to authenticated;
 
 -- Realtime: habilite as tabelas monthly_budgets e expenses em Database > Publications.
