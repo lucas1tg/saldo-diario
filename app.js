@@ -1,7 +1,11 @@
 /* Configure Supabase in the app or replace these values before deployment. */
 let SUPABASE_URL=localStorage.getItem('sd_supabase_url')||'';
 let SUPABASE_KEY=localStorage.getItem('sd_supabase_key')||'';
-const APP_VERSION='1.1.0';\nconst ANDROID_RELEASE_URL='https://github.com/lucas1tg/saldo-diario/releases/tag/android-latest';\nlet db=null,user=null,wallet=null,monthData=null,expenses=[],view='day',cursor=new Date(),subscription=null;\nasync function checkAndroidUpdate(){if(!window.Capacitor?.isNativePlatform?.()||window.Capacitor?.getPlatform?.()!=='android')return;try{const r=await fetch('https://lucas1tg.github.io/saldo-diario/latest-android.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)return;const latest=await r.json();if(latest.version&&latest.version!==APP_VERSION&&localStorage.getItem('sd_update_dismissed')!==latest.version){const go=confirm('Há uma nova versão do Saldo Diário ('+latest.version+'). Deseja abrir a página para baixar a atualização?');if(go){window.open(latest.url||ANDROID_RELEASE_URL,'_blank')}else{localStorage.setItem('sd_update_dismissed',latest.version)}}}catch(e){console.warn('Não foi possível verificar atualizações.',e)}}\ncheckAndroidUpdate();
+const APP_VERSION='1.1.0';
+const ANDROID_RELEASE_URL='https://github.com/lucas1tg/saldo-diario/releases/tag/android-latest';
+let db=null,user=null,wallet=null,monthData=null,expenses=[],view='day',cursor=new Date(),subscription=null;
+async function checkAndroidUpdate(){if(!window.Capacitor?.isNativePlatform?.()||window.Capacitor?.getPlatform?.()!=='android')return;try{const r=await fetch('https://lucas1tg.github.io/saldo-diario/latest-android.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)return;const latest=await r.json();if(latest.version&&latest.version!==APP_VERSION&&localStorage.getItem('sd_update_dismissed')!==latest.version){const go=confirm('Há uma nova versão do Saldo Diário ('+latest.version+'). Deseja abrir a página para baixar a atualização?');if(go){window.open(latest.url||ANDROID_RELEASE_URL,'_blank')}else{localStorage.setItem('sd_update_dismissed',latest.version)}}}catch(e){console.warn('Não foi possível verificar atualizações.',e)}}
+checkAndroidUpdate();
 const $=id=>document.getElementById(id);
 const money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(n||0));
 const monthKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
