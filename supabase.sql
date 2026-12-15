@@ -22,6 +22,7 @@ create table if not exists public.monthly_budgets (
  total_amount numeric(12,2) not null check(total_amount>0),
  created_by uuid not null references auth.users(id),
  daily_divisor integer not null default 30 check(daily_divisor between 1 and 31),
+ start_day integer not null default 1 check(start_day between 1 and 31),
  created_at timestamptz not null default now(),
  unique(wallet_id,month)
 );
