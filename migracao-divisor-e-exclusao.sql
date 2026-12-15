@@ -4,7 +4,15 @@ alter table public.monthly_budgets
   add column if not exists daily_divisor integer not null default 30;
 
 alter table public.monthly_budgets
+  add column if not exists start_day integer not null default 1;
+
+alter table public.monthly_budgets
   drop constraint if exists monthly_budgets_daily_divisor_check;
+
+alter table public.monthly_budgets
+  drop constraint if exists monthly_budgets_start_day_check;
+alter table public.monthly_budgets
+  add constraint monthly_budgets_start_day_check check (start_day between 1 and 31);
 
 alter table public.monthly_budgets
   add constraint monthly_budgets_daily_divisor_check
